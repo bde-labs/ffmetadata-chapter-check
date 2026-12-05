@@ -1,0 +1,4 @@
+samples/doc-example.txt:6 duration info: duration 60.0 s: FFmpeg sets the file duration to the end of the last chapter listed (chapter 0)
+samples/doc-example.txt: 1 chapter
+  chapter 0: 0.0 s to 60.0 s, title "chapter #A"
+not checked: whether any player shows these chapters, other FFmpeg versions, embedding into a container
