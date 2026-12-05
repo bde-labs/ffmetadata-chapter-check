@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+# Runs the tests and the CLI on the committed samples. Offline, standard library only, writes no files.
+set -euo pipefail
+cd "$(dirname "$0")"
+export PYTHONDONTWRITEBYTECODE=1
+
+python3 -B -m unittest discover -s tests -t . -q
+
+expect() {
+  local want_rc="$1" expected="$2"; shift 2
+  local out rc=0
+  out="$("$@")" || rc=$?
+  if [ "$rc" != "$want_rc" ]; then
+    echo "check: exit $rc, wanted $want_rc: $*" >&2; exit 1
+  fi
+  if [ "$out" != "$(cat "$expected")" ]; then
+    echo "check: output differs from $expected" >&2; exit 1
+  fi
+}
+
+expect 0 samples/valid.expected python3 -B -m ffmetadata_chapter_check samples/valid.txt
+expect 0 samples/doc-example.expected python3 -B -m ffmetadata_chapter_check samples/doc-example.txt
+expect 1 samples/problems.expected python3 -B -m ffmetadata_chapter_check samples/problems.txt
+expect 0 samples/timeline.expected python3 -B -m ffmetadata_chapter_check --duration 4 samples/timeline.txt
+
+rc=0
+out="$(python3 -B -m ffmetadata_chapter_check samples/bad/empty.txt 2>/dev/null)" || rc=$?
+if [ "$rc" != 2 ] || [ -n "$out" ]; then
+  echo "check: samples/bad/empty.txt should exit 2 with no output (got $rc)" >&2; exit 1
+fi
+echo "check: ok"

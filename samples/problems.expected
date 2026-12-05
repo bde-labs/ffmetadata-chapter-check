@@ -1,0 +1,23 @@
+samples/problems.txt:1 header warning: version "2" is not 1, the only documented version (FFmpeg 7.1.5 still reads the file)
+samples/problems.txt:3 repeated-key warning: key "title" is set again in the global tags (first on line 2): FFmpeg keeps the last value
+samples/problems.txt:4 no-timebase warning: no TIMEBASE: START and END count nanoseconds (1/1000000000 s)
+samples/problems.txt:6 timebase-late error: TIMEBASE after START: FFmpeg reads TIMEBASE only as the first line of a chapter, drops this line and leaves END unset
+samples/problems.txt:7 time-tag warning: END= here is not in its place after [CHAPTER]: FFmpeg stores it as a tag in chapter 0 and it sets no time
+samples/problems.txt:12 end-before-start error: END 1000 is before START 60000: FFmpeg 7.1.5 refuses the whole file ("Chapter end time 1000 before start 60000")
+samples/problems.txt:14 section-name warning: "[chapter]" is not a section header: FFmpeg reads only [CHAPTER] and [STREAM] in upper case, so the lines after it stay in chapter 1
+samples/problems.txt:15 time-tag warning: TIMEBASE= here is not in its place after [CHAPTER]: FFmpeg stores it as a tag in chapter 1 and it sets no time
+samples/problems.txt:16 section-trailing warning: text " " after [CHAPTER]: FFmpeg 7.1.5 still opens the section, the development source would not
+samples/problems.txt:16 no-timebase warning: no TIMEBASE: START and END count nanoseconds (1/1000000000 s)
+samples/problems.txt:17 not-integer warning: START: FFmpeg reads the leading integer 1 and ignores ".5"
+samples/problems.txt:18 negative warning: END -5 is negative: documented as a positive integer (FFmpeg 7.1.5 accepts it)
+samples/problems.txt:18 end-before-start error: END -5 is before START 1: FFmpeg 7.1.5 refuses the whole file ("Chapter end time -5 before start 1")
+samples/problems.txt:20 timebase error: TIMEBASE 1/0 has a zero denominator: times become infinite or not a number
+samples/problems.txt:22 overflow error: END 99999999999999999999 is outside the 64-bit range: FFmpeg uses 9223372036854775807
+samples/problems.txt:23 ignored-line warning: no '=' in "noequals": FFmpeg ignores this line
+samples/problems.txt:19 duration info: no usable duration: the last chapter listed (chapter 3) has a time base that is not positive
+samples/problems.txt: 4 chapters
+  chapter 0: 0.0 s to n/a, title "Warm-up"
+  chapter 1: 60.0 s to 1.0 s, title "Drive 1"
+  chapter 2: 0.0 s to 0.0 s, no title
+  chapter 3: n/a to n/a, no title
+not checked: whether any player shows these chapters, other FFmpeg versions, embedding into a container

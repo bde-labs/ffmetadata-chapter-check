@@ -1,0 +1,5 @@
+samples/valid.txt:10 duration info: duration 120.0 s: FFmpeg sets the file duration to the end of the last chapter listed (chapter 1)
+samples/valid.txt: 2 chapters
+  chapter 0: 0.0 s to 60.0 s, title "Q1"
+  chapter 1: 60.0 s to 120.0 s, title "Q2"
+not checked: whether any player shows these chapters, other FFmpeg versions, embedding into a container

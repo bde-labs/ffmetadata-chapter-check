@@ -1,0 +1,11 @@
+samples/timeline.txt:7 gap info: gap of 4.0 s between chapter 0 (ends 1.0 s) and chapter 1 (starts 5.0 s)
+samples/timeline.txt:7 past-end warning: chapter 1 ends at 6.0 s, after --duration 4.0 s
+samples/timeline.txt:12 unordered warning: chapter 2 starts at 2.0 s, before chapter 1 (5.0 s)
+samples/timeline.txt:17 overlap warning: chapter 3 (2.5 to 3.0 s) overlaps chapter 2 (2.0 to 3.0 s): FFmpeg accepts it
+samples/timeline.txt:17 duration info: duration 3.0 s: FFmpeg sets the file duration to the end of the last chapter listed (chapter 3), although chapter 1 ends later at 6.0 s
+samples/timeline.txt: 4 chapters
+  chapter 0: 0.0 s to 1.0 s, title "A"
+  chapter 1: 5.0 s to 6.0 s, title "B"
+  chapter 2: 2.0 s to 3.0 s, title "C"
+  chapter 3: 2.5 s to 3.0 s, title "D"
+not checked: whether any player shows these chapters, other FFmpeg versions, embedding into a container
